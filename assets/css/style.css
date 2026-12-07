@@ -126,7 +126,7 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 
 /* 5) الأقسام ---------------------------------------------------------- */
 /* الواجهة */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:radial-gradient(1200px 700px at 85% 10%,#1d6b4c 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0a3125 0%,transparent 70%),linear-gradient(160deg,var(--g-800),var(--g-950));padding:calc(var(--nav-h) + 40px) 0 80px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:radial-gradient(1200px 700px at 85% 10%,#1d6b4c 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0a3125 0%,transparent 70%),linear-gradient(160deg,var(--g-800),var(--g-950));padding:calc(var(--nav-h) + 40px) 0 150px}
 .hero__bg{position:absolute;inset:0;pointer-events:none}
 .hero__pattern{position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Crect x='26' y='26' width='28' height='28' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;mask-image:radial-gradient(ellipse at 60% 40%,#000 0%,transparent 75%)}
 .hero__beam{position:absolute;width:60vw;height:2px;background:linear-gradient(90deg,transparent,rgba(226,196,124,.55),transparent);transform-origin:center;filter:blur(.3px);opacity:.6}
@@ -158,8 +158,13 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 .hero__chip--phone svg{color:var(--g-600);width:1.6em;height:1.6em}
 .hero__chip--phone strong{font-size:1.25rem;color:var(--g-800);direction:ltr;display:block}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.hero__scroll{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:rgba(255,255,255,.7);animation:float 2.6s ease-in-out infinite}
+.hero__scroll{position:absolute;bottom:84px;left:50%;translate:-50% 0;color:rgba(255,255,255,.7);animation:float 2.6s ease-in-out infinite}
 .hero__scroll svg{width:28px;height:28px}
+.hero__credits{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:1;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.1rem;width:max-content;max-width:calc(100% - 2rem);padding:.6rem 1.4rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(226,196,124,.25);backdrop-filter:blur(6px);color:rgba(255,255,255,.9);font-size:.92rem;line-height:1.6;text-align:center}
+.hero__credits b{color:var(--gold-2);font-weight:600;margin-inline-end:.25rem}
+.hero__credits i{font-style:normal;color:var(--gold-2);opacity:.7;margin:0 .35rem}
+.hero__credits-sep{width:1px;height:1.1rem;background:rgba(226,196,124,.35)}
+@media (max-width:640px){.hero__credits{border-radius:18px;font-size:.84rem;padding:.6rem 1rem}.hero__credits-sep{display:none}}
 
 /* هيكل الأقسام */
 .section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
