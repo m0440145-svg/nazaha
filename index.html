@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>النزاهة قيمة ومسؤولية</title>
+  <meta name="description" content="منصة رقمية توعوية تفاعلية عن النزاهة ومكافحة الفساد: فيديوهات، ملصقات، مستندات، مواقف، واختبار قصير.">
+  <meta name="theme-color" content="#0d3b2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d3b2c'/%3E%3Cpath d='M32 14l14 6v10c0 10-6 17-14 20-8-3-14-10-14-20V20z' fill='none' stroke='%23d4b25f' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ===================== شريط التنقل ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#top" class="brand" aria-label="النزاهة قيمة ومسؤولية — العودة للبداية">
+        <span class="brand__mark"><i data-lucide="shield-check"></i></span>
+        <span class="brand__text">النزاهة <em>قيمة ومسؤولية</em></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="أقسام الصفحة">
+        <a href="#about">عن النزاهة</a>
+        <a href="#values">القيم</a>
+        <a href="#videos">الفيديوهات</a>
+        <a href="#gallery">الصور</a>
+        <a href="#library">المكتبة</a>
+        <a href="#stories">مواقف</a>
+        <a href="#quiz">اختبر معلوماتك</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn search-trigger" id="searchOpen" type="button" aria-label="بحث شامل في المحتوى (Ctrl+K)">
+          <i data-lucide="search"></i><span class="search-trigger__label">بحث</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== ١. الواجهة ===================== -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__pattern"></div>
+        <div class="hero__beam hero__beam--1"></div>
+        <div class="hero__beam hero__beam--2"></div>
+        <svg class="hero__scale" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width=".6" opacity=".35"/>
+          <circle cx="200" cy="200" r="140" stroke="currentColor" stroke-width=".6" opacity=".25" stroke-dasharray="2 6"/>
+          <path d="M200 80v220M150 300h100M110 130h180" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M110 130l-40 80h80zM290 130l-40 80h80z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M70 210a40 18 0 0 0 80 0M250 210a40 18 0 0 0 80 0" stroke="currentColor" stroke-width="2"/>
+          <circle cx="200" cy="74" r="8" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <p class="eyebrow reveal" style="--d:0">منصة رقمية توعوية</p>
+          <h1 class="hero__title reveal" style="--d:1">النزاهة<br><span>قيمة ومسؤولية</span></h1>
+          <p class="hero__lead reveal" style="--d:2" data-bind="site.intro"></p>
+          <p class="hero__slogan reveal" style="--d:3"><i data-lucide="quote"></i><span data-bind="site.slogan"></span></p>
+          <div class="hero__cta reveal" style="--d:4">
+            <a href="#about" class="btn btn--gold"><i data-lucide="compass"></i>اكتشف المحتوى</a>
+            <a href="#videos" class="btn btn--ghost"><i data-lucide="play-circle"></i>شاهد الفيديوهات</a>
+          </div>
+          <dl class="hero__stats reveal" style="--d:5" id="heroStats"></dl>
+        </div>
+
+        <div class="hero__visual reveal" style="--d:3">
+          <figure class="hero__poster">
+            <img src="media/previews/poster-anticorruption-day.jpg" alt="ملصق اليوم العالمي لمكافحة الفساد" width="900" height="900" fetchpriority="high">
+          </figure>
+          <div class="hero__chip hero__chip--phone">
+            <i data-lucide="phone"></i><span><small>للتواصل مع الهيئة</small><strong>19991</strong></span>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="انتقل إلى القسم التالي"><i data-lucide="chevrons-down"></i></a>
+    </section>
+
+    <!-- ===================== ٢. عن النزاهة ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠١</span>
+          <div>
+            <p class="eyebrow">عن النزاهة</p>
+            <h2 id="about-title">مبدأ نعيش به، وقيمة نجسّدها</h2>
+            <p class="section__lead">مفاهيم مستخلصة من المواد المرفقة، مع الإشارة إلى مصدر كل فقرة.</p>
+          </div>
+        </header>
+        <div class="about-grid" id="aboutGrid"></div>
+
+        <aside class="facts reveal" aria-labelledby="facts-title">
+          <div class="facts__head">
+            <i data-lucide="lightbulb"></i>
+            <h3 id="facts-title">اعلمي وتذكّري</h3>
+            <span class="src-pill" data-src="radio"></span>
+          </div>
+          <ol class="facts__list" id="factsList"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== ٣. القيم والمبادئ ===================== -->
+    <section class="section section--tint" id="values" aria-labelledby="values-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠٢</span>
+          <div>
+            <p class="eyebrow">القيم والمبادئ</p>
+            <h2 id="values-title">ثماني قيم تصنع النزاهة</h2>
+            <p class="section__lead">اضغط على أي بطاقة (أو Enter) لقلبها وقراءة الشاهد من المواد المرفقة.</p>
+          </div>
+        </header>
+        <div class="values-grid" id="valuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ٤. مكتبة الفيديوهات ===================== -->
+    <section class="section" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠٣</span>
+          <div>
+            <p class="eyebrow">مكتبة الفيديوهات</p>
+            <h2 id="videos-title">شاهد وتعلّم</h2>
+            <p class="section__lead">جميع الفيديوهات المرفقة. لا يبدأ أي فيديو تلقائياً، اضغط على البطاقة للتشغيل.</p>
+          </div>
+        </header>
+
+        <div class="toolbar reveal">
+          <label class="field">
+            <i data-lucide="search"></i>
+            <span class="sr-only">ابحث عن فيديو</span>
+            <input type="search" id="videoSearch" placeholder="ابحث في عناوين الفيديوهات وأوصافها…" autocomplete="off">
+          </label>
+          <div class="chips" id="videoFilters" role="group" aria-label="تصفية حسب التصنيف"></div>
+        </div>
+        <div class="video-grid" id="videoGrid" aria-live="polite"></div>
+        <p class="empty" id="videoEmpty" hidden>لا توجد فيديوهات مطابقة.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ٥. الصور والتصاميم ===================== -->
+    <section class="section section--tint" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠٤</span>
+          <div>
+            <p class="eyebrow">مكتبة الصور والتصاميم</p>
+            <h2 id="gallery-title">ملصقات وتصاميم توعوية</h2>
+            <p class="section__lead">اضغط على أي صورة لعرضها بحجم أكبر، مع التكبير والتنقل والتحميل.</p>
+          </div>
+        </header>
+        <div class="chips reveal" id="imageFilters" role="group" aria-label="تصفية الصور"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ٦. المكتبة المعرفية ===================== -->
+    <section class="section" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠٥</span>
+          <div>
+            <p class="eyebrow">المكتبة المعرفية</p>
+            <h2 id="library-title">مستندات ونصوص ورسائل</h2>
+            <p class="section__lead">معاينة النص الكامل لكل مستند داخل الصفحة، وتحميل الملف الأصلي.</p>
+          </div>
+        </header>
+
+        <div class="tabs reveal" role="tablist" aria-label="أقسام المكتبة">
+          <button role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="true" tabindex="0"><i data-lucide="folder-open"></i>المستندات</button>
+          <button role="tab" id="tab-msgs" aria-controls="panel-msgs" aria-selected="false" tabindex="-1"><i data-lucide="megaphone"></i>الرسائل التوعوية</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1"><i data-lucide="phone-call"></i>التواصل والإبلاغ</button>
+        </div>
+
+        <div role="tabpanel" id="panel-docs" aria-labelledby="tab-docs" class="tabpanel">
+          <div class="doc-grid" id="docGrid"></div>
+          <p class="note"><i data-lucide="info"></i>لم تتضمن المرفقات ملفات PDF أو عروض PowerPoint؛ وعند إضافتها في ملف البيانات ستظهر هنا تلقائياً.</p>
+        </div>
+        <div role="tabpanel" id="panel-msgs" aria-labelledby="tab-msgs" class="tabpanel" hidden>
+          <div class="msg-grid" id="msgGrid"></div>
+        </div>
+        <div role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" class="tabpanel" hidden>
+          <div class="contact" id="contactBlock"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ٧. مواقف تجسد النزاهة ===================== -->
+    <section class="section section--dark" id="stories" aria-labelledby="stories-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">٠٦</span>
+          <div>
+            <p class="eyebrow">مواقف تجسد النزاهة</p>
+            <h2 id="stories-title">النزاهة في مواقف حقيقية</h2>
+            <p class="section__lead">مواقف من الفيديوهات والنصوص المرفقة. اختر موقفاً لمشاهدة المشهد من لحظته.</p>
+          </div>
+        </header>
+        <div class="stories">
+          <div class="stories__list" id="storyList" role="tablist" aria-label="المواقف" aria-orientation="vertical"></div>
+          <article class="stories__stage" id="storyStage" role="tabpanel" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ٨. اختبر معلوماتك ===================== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-title">
+      <div class="container container--narrow">
+        <header class="section__head section__head--center reveal">
+          <span class="section__num">٠٧</span>
+          <div>
+            <p class="eyebrow">اختبر معلوماتك</p>
+            <h2 id="quiz-title">كم تعرف عن النزاهة؟</h2>
+            <p class="section__lead">عشرة أسئلة قصيرة مبنية على المحتوى أعلاه.</p>
+          </div>
+        </header>
+        <div class="quiz reveal" id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ٩. الرسالة الختامية ===================== -->
+    <section class="closing" aria-label="الرسالة الختامية">
+      <div class="closing__bg" aria-hidden="true"></div>
+      <div class="container closing__inner">
+        <i data-lucide="sparkles" class="closing__icon"></i>
+        <blockquote class="closing__quote reveal" data-bind="site.closing"></blockquote>
+        <p class="closing__sub reveal">«معاً.. لمجتمع نزيه ومستقبل أكثر عدلاً»</p>
+        <a href="#top" class="btn btn--gold reveal"><i data-lucide="arrow-up"></i>العودة إلى البداية</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>النزاهة قيمة ومسؤولية</strong>
+        <p>منصة توعوية تعليمية تجمع المواد المرفقة في مكان واحد. الحقوق في الشعارات والمواد المرئية محفوظة لجهاتها.</p>
+      </div>
+      <details class="inventory">
+        <summary><i data-lucide="list-checks"></i>فهرس جميع الملفات المرفقة</summary>
+        <table>
+          <thead><tr><th>الملف</th><th>النوع</th><th>موضعه في المنصة</th></tr></thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </details>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى"><i data-lucide="arrow-up"></i></button>
+
+  <!-- ===================== النوافذ المنبثقة ===================== -->
+  <dialog class="modal modal--video" id="videoModal" aria-labelledby="videoModalTitle">
+    <div class="modal__bar">
+      <div>
+        <span class="modal__cat" id="videoModalCat"></span>
+        <h3 id="videoModalTitle"></h3>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق"><i data-lucide="x"></i></button>
+    </div>
+    <div class="player" id="playerWrap"></div>
+    <div class="modal__meta">
+      <p id="videoModalDesc"></p>
+      <p class="modal__file"><i data-lucide="file-video"></i><span id="videoModalFile"></span></p>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="modal__bar">
+      <div>
+        <span class="modal__cat" id="lbCat"></span>
+        <h3 id="lbTitle"></h3>
+      </div>
+      <div class="lb-tools">
+        <button class="icon-btn" type="button" id="lbZoomOut" aria-label="تصغير"><i data-lucide="zoom-out"></i></button>
+        <span class="lb-zoom" id="lbZoomVal" aria-live="polite">100%</span>
+        <button class="icon-btn" type="button" id="lbZoomIn" aria-label="تكبير"><i data-lucide="zoom-in"></i></button>
+        <a class="icon-btn" id="lbDownload" download aria-label="تحميل الصورة"><i data-lucide="download"></i></a>
+        <button class="icon-btn" type="button" data-close aria-label="إغلاق"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" alt="">
+      <button class="lb-nav lb-nav--prev" type="button" id="lbPrev" aria-label="الصورة السابقة"><i data-lucide="chevron-right"></i></button>
+      <button class="lb-nav lb-nav--next" type="button" id="lbNext" aria-label="الصورة التالية"><i data-lucide="chevron-left"></i></button>
+    </div>
+    <p class="lb-caption" id="lbCaption"></p>
+  </dialog>
+
+  <dialog class="modal modal--doc" id="docModal" aria-labelledby="docModalTitle">
+    <div class="modal__bar">
+      <div>
+        <span class="modal__cat" id="docModalType"></span>
+        <h3 id="docModalTitle"></h3>
+      </div>
+      <div class="lb-tools">
+        <a class="btn btn--sm btn--green" id="docModalDownload" download><i data-lucide="download"></i>تحميل الملف</a>
+        <button class="icon-btn" type="button" data-close aria-label="إغلاق"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <article class="doc-reader" id="docModalBody"></article>
+  </dialog>
+
+  <dialog class="modal modal--search" id="searchModal" aria-label="بحث شامل">
+    <div class="search-box">
+      <i data-lucide="search"></i>
+      <input type="search" id="globalSearch" placeholder="ابحث في الفيديوهات، الصور، المستندات، القيم، الرسائل…" autocomplete="off" aria-controls="searchResults">
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق"><i data-lucide="x"></i></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="نتائج البحث"></div>
+    <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> للتنقل · <kbd>Enter</kbd> للفتح · <kbd>Esc</kbd> للإغلاق</p>
+  </dialog>
+
+  <!-- البيانات أولاً ثم الأيقونات ثم التطبيق -->
+  <script src="data/content.js"></script>
+  <script src="assets/js/vendor/lucide.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
