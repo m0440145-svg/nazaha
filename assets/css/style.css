@@ -369,6 +369,11 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 .footer{background:var(--g-950);color:rgba(255,255,255,.75);padding:2.5rem 0;font-size:.88rem}
 .footer__inner{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:start}
 .footer strong{color:#fff;display:block;margin-bottom:.4rem}
+.footer__credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .6rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.footer__credit strong{display:inline;margin:0;color:var(--gold-2)}
+.footer__credit a{display:inline-flex;align-items:center;gap:.35rem;color:#fff;text-decoration:none;padding:.2rem .7rem;border-radius:999px;border:1px solid rgba(226,196,124,.3)}
+.footer__credit a:hover{background:rgba(226,196,124,.12)}
+.footer__credit svg{width:14px;height:14px;color:var(--gold-2)}
 .inventory summary{cursor:pointer;display:inline-flex;gap:.5rem;align-items:center;color:#fff;font-weight:600;padding:.5rem .9rem;border:1px solid rgba(255,255,255,.18);border-radius:10px}
 .inventory table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.8rem}
 .inventory th,.inventory td{text-align:right;padding:.5rem .6rem;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
