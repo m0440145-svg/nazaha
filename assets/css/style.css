@@ -197,7 +197,8 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 .wa-float__label{max-width:0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.92rem;transition:max-width .4s var(--ease)}
 .wa-float:hover,.wa-float:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(37,211,102,.75),0 4px 12px rgba(0,0,0,.2)}
 .wa-float:hover .wa-float__label,.wa-float:focus-visible .wa-float__label{max-width:12rem}
-@media (max-width:640px){.wa-float{bottom:14px;right:14px;height:52px;min-width:52px;padding:0 13px}}
+.hero__rotator b{white-space:nowrap}
+@media (max-width:640px){.wa-float{bottom:14px;right:14px;height:52px;min-width:52px;padding:0 13px}.footer{padding-bottom:88px}.hero__rotator{min-height:3.5em}}
 @media (prefers-reduced-motion:reduce){.wa-float::before{animation:none}}
 
 .hero__credits b{color:var(--gold-2);font-weight:600;margin-inline-end:.25rem}
