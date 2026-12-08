@@ -587,3 +587,19 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 .hero__hadith.is-open .hero__hadith-text{-webkit-line-clamp:unset;line-clamp:unset}
 .hero__hadith-more{margin-top:.2rem;padding:0;border:0;background:none;font:inherit;font-size:.78rem;font-weight:600;color:var(--gold-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.hero__hadith.is-playing .hero__hadith-play{animation:none}}
+
+/* ===== Hadith: text synced with audio ===== */
+.hero__hadith-stage{display:grid;place-items:center;height:0;opacity:0;overflow:hidden;transition:height .5s var(--ease),opacity .4s,margin .5s var(--ease)}
+.hero__hadith.is-started .hero__hadith-stage{height:4.6em;opacity:1;margin-top:.7rem}
+.hero__hadith-line{margin:0;padding:0 .4rem;text-align:center;font-size:1.12rem;font-weight:700;line-height:1.7;color:rgba(255,255,255,.28)}
+.hero__hadith-line.is-in{animation:hadithLineIn .55s var(--ease) both}
+@keyframes hadithLineIn{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.hero__hadith-line .w{display:inline-block;transition:color .25s,text-shadow .25s,transform .25s}
+.hero__hadith-line .w.on{color:var(--gold-2);text-shadow:0 0 14px rgba(226,196,124,.55);transform:translateY(-2px)}
+.hero__hadith-line .w.done{color:#fff;text-shadow:none;transform:none}
+.hero__hadith-text .seg{transition:color .3s,background-color .3s;border-radius:6px;padding:0 .1em}
+.hero__hadith.is-started .hero__hadith-text .seg{color:rgba(255,255,255,.5)}
+.hero__hadith.is-started .hero__hadith-text .seg.past{color:rgba(255,255,255,.85)}
+.hero__hadith-text .seg.now{color:var(--gold-2)!important;background:rgba(226,196,124,.14)}
+.hero__hadith-text .seg[data-i]{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.hero__hadith-line.is-in{animation:none}.hero__hadith-line .w{transition:none}}

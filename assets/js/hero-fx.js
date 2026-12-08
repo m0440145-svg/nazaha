@@ -242,3 +242,71 @@
     more.textContent = open ? 'إخفاء' : 'عرض الحديث كاملاً';
   });
 })();
+
+/* Hadith text that follows the voice (phrase timings measured from the pauses in the recording) */
+(function () {
+  var box = document.getElementById('heroHadith');
+  if (!box) return;
+  var a = box.querySelector('audio'), text = box.querySelector('.hero__hadith-text'),
+      line = box.querySelector('.hero__hadith-line');
+  var SEG = [
+    ['عن عبدِ اللهِ بنِ مسعودٍ رضي الله عنه', 1.0, 5.3],
+    ['قال: قال رسولُ الله ﷺ:', 5.9, 10.3],
+    ['«عَلَيْكُمْ بالصِّدْقِ،', 10.7, 12.6],
+    ['فإنَّ الصِّدْقَ يَهْدِي إلى البِرِّ،', 13.0, 16.6],
+    ['وإنَّ البِرَّ يَهْدِي إلى الجَنَّةِ،', 17.0, 20.3],
+    ['وما يَزالُ الرَّجُلُ يَصْدُقُ ويَتَحَرَّى الصِّدْقَ', 20.9, 25.6],
+    ['حتَّى يُكْتَبَ عِنْدَ اللهِ صِدِّيقًا،', 25.7, 29.4],
+    ['وإيَّاكُمْ والكَذِبَ،', 29.8, 31.9],
+    ['فإنَّ الكَذِبَ يَهْدِي إلى الفُجُورِ،', 32.2, 35.9],
+    ['وإنَّ الفُجُورَ يَهْدِي إلى النَّارِ،', 36.4, 40.9],
+    ['وما يَزالُ الرَّجُلُ يَكْذِبُ ويَتَحَرَّى الكَذِبَ', 41.3, 46.8],
+    ['حتَّى يُكْتَبَ عِنْدَ اللهِ كَذَّابًا»', 47.0, 52.4]
+  ];
+  /* rebuild the full text as clickable phrases */
+  text.innerHTML = SEG.map(function (s, i) { return '<span class="seg" data-i="' + i + '">' + s[0] + '</span>'; }).join(' ') + ' <small>[رواه مسلم]</small>';
+  var segs = text.querySelectorAll('.seg');
+  text.addEventListener('click', function (e) {
+    var s = e.target.closest('.seg'); if (!s) return;
+    a.currentTime = SEG[+s.dataset.i][1];
+    if (a.paused) box.querySelector('.hero__hadith-play').click();
+  });
+  /* each word lights up at a time weighted by its length */
+  var words = [], cur = -2;
+  function show(i) {
+    cur = i;
+    segs.forEach(function (el, k) { el.classList.toggle('now', k === i); el.classList.toggle('past', k < i); });
+    if (i < 0) return;
+    var parts = SEG[i][0].split(/\s+/), total = 0;
+    parts.forEach(function (w) { total += w.replace(/[ً-ْ«»،:]/g, '').length || 1; });
+    var acc = 0, d = SEG[i][2] - SEG[i][1];
+    line.innerHTML = parts.map(function (w) {
+      var t = SEG[i][1] + d * acc / total; acc += w.replace(/[ً-ْ«»،:]/g, '').length || 1;
+      return '<span class="w" data-t="' + t.toFixed(2) + '">' + w + '</span>';
+    }).join(' ');
+    words = line.querySelectorAll('.w');
+    line.classList.remove('is-in'); void line.offsetWidth; line.classList.add('is-in');
+  }
+  function find(t) {
+    for (var i = SEG.length - 1; i >= 0; i--) if (t >= SEG[i][1] - 0.15) return i;
+    return 0;
+  }
+  function tick() {
+    var t = a.currentTime, i = find(t);
+    if (i !== cur) show(i);
+    for (var k = 0; k < words.length; k++) {
+      var on = t >= +words[k].dataset.t, nxt = words[k + 1] ? t >= +words[k + 1].dataset.t : t > SEG[cur][2];
+      words[k].classList.toggle('on', on && !nxt);
+      words[k].classList.toggle('done', nxt);
+    }
+    if (!a.paused) raf = requestAnimationFrame(tick);
+  }
+  var raf;
+  a.addEventListener('play', function () { box.classList.add('is-started'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+  a.addEventListener('pause', function () { cancelAnimationFrame(raf); });
+  a.addEventListener('seeked', function () { if (box.classList.contains('is-started')) tick(); });
+  a.addEventListener('ended', function () {
+    box.classList.remove('is-started'); show(-1); cur = -2;
+    segs.forEach(function (el) { el.classList.remove('past', 'now'); });
+  });
+})();
