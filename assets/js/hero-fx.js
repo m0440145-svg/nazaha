@@ -197,3 +197,48 @@
     }, { threshold: 0.1 }).observe(box);
   }
 })();
+
+/* Hadith audio card */
+(function () {
+  var box = document.getElementById('heroHadith');
+  if (!box) return;
+  var a = box.querySelector('audio'), btn = box.querySelector('.hero__hadith-play'),
+      fill = box.querySelector('.hero__hadith-fill'), track = box.querySelector('.hero__hadith-track'),
+      time = box.querySelector('.hero__hadith-time'), more = box.querySelector('.hero__hadith-more');
+  var qv = document.querySelector('.hero__quran-video'), qbtn = document.querySelector('.hero__quran-sound');
+  function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function setIcon(name) { var el = btn.querySelector('svg, i'); el.outerHTML = '<i data-lucide="' + name + '"></i>'; if (window.lucide) window.lucide.createIcons(); }
+  function ui(playing) {
+    box.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? 'إيقاف الحديث الشريف' : 'تشغيل الحديث الشريف');
+    setIcon(playing ? 'pause' : 'play');
+  }
+  btn.addEventListener('click', function () {
+    if (a.paused) {
+      if (qv && !qv.muted && qbtn) qbtn.click(); /* mute the recitation first */
+      a.play().catch(function () {});
+    } else a.pause();
+  });
+  a.addEventListener('play', function () { ui(true); });
+  a.addEventListener('pause', function () { ui(false); });
+  a.addEventListener('ended', function () { a.currentTime = 0; ui(false); });
+  a.addEventListener('loadedmetadata', function () { time.textContent = fmt(a.duration); });
+  a.addEventListener('timeupdate', function () {
+    if (!a.duration) return;
+    fill.style.width = (a.currentTime / a.duration * 100) + '%';
+    time.textContent = fmt(a.paused && !a.currentTime ? a.duration : a.duration - a.currentTime);
+  });
+  track.addEventListener('click', function (e) {
+    if (!a.duration) return;
+    var r = track.getBoundingClientRect();
+    a.currentTime = a.duration * Math.min(1, Math.max(0, (r.right - e.clientX) / r.width)); /* RTL */
+  });
+  /* the recitation sound button pauses the hadith */
+  if (qbtn) qbtn.addEventListener('click', function () { setTimeout(function () { if (qv && !qv.muted) a.pause(); }, 0); });
+  more.addEventListener('click', function () {
+    var open = box.classList.toggle('is-open');
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    more.textContent = open ? 'إخفاء' : 'عرض الحديث كاملاً';
+  });
+})();
