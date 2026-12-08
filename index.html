@@ -7,7 +7,7 @@
   <meta name="description" content="منصة رقمية توعوية تفاعلية عن النزاهة ومكافحة الفساد: فيديوهات، ملصقات، مستندات، مواقف، واختبار قصير.">
   <meta name="theme-color" content="#0d3b2c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d3b2c'/%3E%3Cpath d='M32 14l14 6v10c0 10-6 17-14 20-8-3-14-10-14-20V20z' fill='none' stroke='%23d4b25f' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -60,6 +60,7 @@
 
       <div class="hero__inner container">
         <div class="hero__copy">
+          <a href="#gallery" class="hero__logo reveal" style="--d:0" aria-label="شعار هيئة الرقابة ومكافحة الفساد (نزاهة)"><img src="media/previews/nazaha-logo.png" alt="شعار نزاهة" width="600" height="600"></a>
           <p class="eyebrow reveal" style="--d:0">منصة رقمية توعوية</p>
           <h1 class="hero__title reveal" style="--d:1">النزاهة<br><span>قيمة ومسؤولية</span></h1>
           <p class="hero__rotator reveal" style="--d:2" aria-live="off">نعيش <b data-rotate>الأمانة</b> في كل موقف</p>
@@ -73,12 +74,21 @@
         </div>
 
         <div class="hero__visual reveal" style="--d:3">
+          <div class="hero__stage">
           <figure class="hero__poster">
             <img src="media/previews/poster-anticorruption-day.jpg" alt="ملصق اليوم العالمي لمكافحة الفساد" width="900" height="900" fetchpriority="high">
             <span class="hero__shine" aria-hidden="true"></span>
           </figure>
           <div class="hero__chip hero__chip--phone">
             <i data-lucide="phone"></i><span><small>للتواصل مع الهيئة</small><strong>19991</strong></span>
+          </div>
+          </div>
+          <div class="hero__quran" id="heroQuran">
+            <video class="hero__quran-video" src="media/videos/%D9%85%D8%AD%D9%85%D8%AF%20%D8%AF%D9%8A%D8%A8%D9%8A%D8%B1%D9%88%D9%81%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AE%D8%A7%D8%B4%D8%B9%D8%A9%20%D9%85%D9%86%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B5%D8%B5%20%D9%88%D9%8E%D8%A7%D8%A8%D9%92%D8%AA%D9%8E%D8%BA%D9%90%20%D9%81%D9%90%D9%8A%D9%85%D9%8E%D8%A7%20%D8%A2%D8%AA%D9%8E%D8%A7%D9%83%D9%8E%20%D8%A7%D9%84.mp4" poster="media/thumbs/qasas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="تلاوة من سورة القصص بصوت القارئ محمد ديبيروف"></video>
+            <div class="hero__quran-bar">
+              <span class="hero__quran-ref"><i data-lucide="book-open"></i>سورة القصص · 77</span>
+              <button type="button" class="hero__quran-sound" aria-pressed="false" aria-label="تشغيل صوت التلاوة"><i data-lucide="volume-x"></i><span>استمع</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -338,6 +348,6 @@
   <script src="data/content.js?v=2"></script>
   <script src="assets/js/vendor/lucide.min.js"></script>
   <script src="assets/js/app.js?v=2"></script>
-  <script src="assets/js/hero-fx.js?v=1"></script>
+  <script src="assets/js/hero-fx.js?v=2"></script>
 </body>
 </html>

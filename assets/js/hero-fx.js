@@ -168,3 +168,32 @@
   }).observe(hero);
   requestAnimationFrame(draw);
 })();
+
+/* Quran recitation card: muted autoplay, sound toggle */
+(function () {
+  var box = document.getElementById('heroQuran');
+  if (!box) return;
+  var v = box.querySelector('video'), btn = box.querySelector('.hero__quran-sound');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  function icon(name) {
+    btn.querySelector('svg, i').outerHTML = '<i data-lucide="' + name + '"></i>';
+    if (window.lucide) window.lucide.createIcons();
+  }
+  btn.addEventListener('click', function () {
+    var on = v.muted;
+    v.muted = !on;
+    if (on) { v.currentTime = 0; v.play().catch(function () {}); }
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'كتم صوت التلاوة' : 'تشغيل صوت التلاوة');
+    btn.querySelector('span').textContent = on ? 'إيقاف الصوت' : 'استمع';
+    box.classList.toggle('is-playing', on);
+    icon(on ? 'volume-2' : 'volume-x');
+  });
+  /* pause when the hero is off screen */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (!v.muted || v.hasAttribute('autoplay')) v.play().catch(function () {}); }
+      else v.pause();
+    }, { threshold: 0.1 }).observe(box);
+  }
+})();
