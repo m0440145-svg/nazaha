@@ -134,6 +134,7 @@
     $("#videoModalDesc").textContent = v.description;
     $("#videoModalFile").textContent = v.originalName ? `الملف الأصلي: ${v.originalName}` : v.youtube;
     const wrap = $("#playerWrap");
+    wrap.classList.toggle("is-portrait", !!v.portrait);
     if (v.youtube && ytId(v.youtube)) {
       wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.youtube)}?rel=0&start=${Math.floor(start)}" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     } else {

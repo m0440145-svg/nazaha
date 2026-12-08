@@ -603,3 +603,7 @@ svg.lucide{width:1.15em;height:1.15em;stroke-width:1.8;flex:none}
 .hero__hadith-text .seg.now{color:var(--gold-2)!important;background:rgba(226,196,124,.14)}
 .hero__hadith-text .seg[data-i]{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.hero__hadith-line.is-in{animation:none}.hero__hadith-line .w{transition:none}}
+
+/* portrait (vertical) videos in the player */
+.player.is-portrait{aspect-ratio:auto;height:min(72dvh,calc(100dvh - 220px))}
+.player.is-portrait video{object-fit:contain}
